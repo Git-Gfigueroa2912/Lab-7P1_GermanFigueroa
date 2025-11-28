@@ -32,7 +32,7 @@ public class Lab7P1_GermanFigueroa {
                 case 1->{
                     System.out.println("Suma de Z");
                     
-                    System.out.println("Ingrese el tamaño de la matriz (n<=3): ");
+                    System.out.println("Ingrese el tamaño de la matriz n <= 3: ");
                     int tamaño = entrada.nextInt();
                     
                     EjercicioSumaZ(tamaño);
@@ -40,7 +40,8 @@ public class Lab7P1_GermanFigueroa {
                 case 2->{
                     System.out.println("Matriz Traspuesta");
                     
-                    System.out.println("Ingrese el tamaño de las filas");
+                    System.out.println("Ingrese el tamaño de las filas: ");
+                    int tamaño = entrada.nextInt();
                 }    
                 case 3->{
                     
@@ -49,7 +50,9 @@ public class Lab7P1_GermanFigueroa {
                     System.out.println("Tablas de Verdad");
                     
                     System.out.println("Ingrese el numero de filas para la matriz");
-                    int tamaño = entrada.nextInt();
+                    int filas = entrada.nextInt();
+                    System.out.println("Ingrese el tamaño de las columnas");
+                    int columnas = entrada.nextInt();
                 }
                 case 0->{
                     System.out.println("Saliendo del programa");
@@ -103,8 +106,11 @@ public class Lab7P1_GermanFigueroa {
             System.out.println("El tamaño es invalido");
         }    
     }
-    public static void EjercicioMatrizTraspuesta(){
+    public static void EjercicioMatrizTraspuesta(int filas, int columnas){
         SecureRandom random = new SecureRandom();
+        if(filas >= 2){
+           int[][] matriz = new int [filas][columnas];
+        }
     }
     public static void EjercicioRotacionMatricial(){
         SecureRandom random = new SecureRandom();
