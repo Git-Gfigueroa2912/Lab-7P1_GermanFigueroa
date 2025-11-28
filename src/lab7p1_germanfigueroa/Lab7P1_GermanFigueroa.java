@@ -110,6 +110,7 @@ public class Lab7P1_GermanFigueroa {
         SecureRandom random = new SecureRandom();
         if(filas >= 2){
            int[][] matriz = new int [filas][columnas];
+           int[][] matriz_traspuesta = new int [filas][columnas];
         }
     }
     public static void EjercicioRotacionMatricial(){
