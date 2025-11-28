@@ -32,10 +32,15 @@ public class Lab7P1_GermanFigueroa {
                 case 1->{
                     System.out.println("Suma de Z");
                     
+                    System.out.println("Ingrese el tamaño de la matriz (n<=3): ");
+                    int tamaño = entrada.nextInt();
                     
+                    EjercicioSumaZ(tamaño);
                 }
                 case 2->{
+                    System.out.println("Matriz Traspuesta");
                     
+                    System.out.println("Ingrese el tamaño de las filas");
                 }    
                 case 3->{
                     
@@ -49,11 +54,54 @@ public class Lab7P1_GermanFigueroa {
                 case 0->{
                     System.out.println("Saliendo del programa");
                 }
+                default->{
+                    System.out.println("Opcion invalida");
+                }
             }
         } while(opcion !=0);
     }
-    public static void EjercicioSumaZ(){
+    public static void EjercicioSumaZ(int tamaño){
         SecureRandom random = new SecureRandom();
+        if(tamaño >= 3){
+            int[][] matriz = new int[tamaño][tamaño];
+            for(int i = 0; i < tamaño; i++){
+                for(int j = 0; j < tamaño; j++){
+                    matriz[i][j] = random.nextInt(10);
+                    
+                }
+            }
+            for(int i = 0; i < tamaño; i++){
+                for(int j = 0; j < tamaño; j++){
+                    System.out.print(matriz[i][j] + "  ");
+                }
+                System.out.println();
+            }
+            int suma = 0;
+            for(int j = 0; j < tamaño; j++) suma += matriz[0][j];
+            for(int i = 1; i < tamaño; i++) suma += matriz[i][tamaño-1];
+            for(int j = 0; j < tamaño; j++) suma += matriz[tamaño-1][j];
+            
+            int sumainversa = 0;
+            for(int j = 0; j < tamaño; j++) sumainversa += matriz[0][j];
+            for(int i = 1; i < tamaño; i++) sumainversa += matriz[i][tamaño-1];
+            for(int j = 0; j < tamaño; j++) sumainversa += matriz[tamaño-1][j];
+            
+            System.out.println("La suma de Z: " +suma);
+            System.out.println("La suma inversa de z: " +sumainversa);
+            
+            int diferencia = Math.abs(21-suma);
+            int diferenciainversa = Math.abs(21-sumainversa);
+            
+            if(diferencia < diferenciainversa){
+                System.out.println("La suma de Z esta mas cerca del 21");
+           }else if(diferenciainversa > diferencia){
+                System.out.println("La suma inversa de Z esta mas cerca del 21");
+           }else{
+                System.out.println("Ambas sumas estan cercas del 21");
+           }
+        }else{
+            System.out.println("El tamaño es invalido");
+        }    
     }
     public static void EjercicioMatrizTraspuesta(){
         SecureRandom random = new SecureRandom();
